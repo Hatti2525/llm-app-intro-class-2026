@@ -1,5 +1,9 @@
 # 完成版サンプル
 
+
+テーマ：league of legend(ゲーム)のチャンピオン
+出発点：vector-app
+
 LLMの呼び出し方の基本と、LLMを使うWebアプリ4つの完成版です。
 5つのフォルダは互いのファイルを参照せず、それぞれ単独で動きます。
 
@@ -17,7 +21,7 @@ LLMの呼び出し方の基本と、LLMを使うWebアプリ4つの完成版で�
 
 ```bash
 export OPENAI_API_KEY=sk-********
-cd sample-app/keyword-app   # ほかのアプリなら cd sample-app/chat-app など
+cd sample-app/vector-app   # ほかのアプリなら cd sample-app/chat-app など
 python main.py
 ```
 
