@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ベクトル検索アプリ</title>
+  <title>lolwikiアプリ</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,14 +11,15 @@
 <main>
   <header>
     <p class="eyebrow">LLM APP INTRO / 2026</p>
-    <h1>ベクトル検索アプリ</h1>
-    <p>質問と意味が近い授業資料をベクトルで探し、その資料をもとにLLMが答えます。</p>
+    <h1>lolwikiアプリ</h1>
+    <p>質問と意味が近いスキルや単語をベクトルで探し、その資料をもとにLLMが答えます。</p>
   </header>
-  <p>質問と見つかった資料を外部APIへ送信します。</p>
+  <p>質問と見つかった資料を外部APIへ送信します。ベクトル検索の結果は、類似度順に表示されます。</p>
+  <p>検索結果は正確ではない、または一部が抜けている可能性があります。</p>
 
   <form id="question-form">
     <label for="question">質問</label>
-    <textarea id="question" maxlength="500" required rows="3" placeholder="トークンとは何？"></textarea>
+    <textarea id="question" maxlength="500" required rows="3" placeholder="アーリのスキルって？"></textarea>
     <button id="send-button" type="submit">質問する</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
