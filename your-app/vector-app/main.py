@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from openai import APIError, APITimeoutError, RateLimitError
-from search import search_documents
+from search import hybrid_search
 from llm import embed_texts, ask_with_documents
 
 # ===== 設定 =====
@@ -31,9 +31,11 @@ MODEL = os.getenv('OPENAI_MODEL', 'gpt-6-luna')
 EMBEDDING_MODEL = os.getenv('EMBEDDING_MODEL', 'text-embedding-3-small')
 
 # LLMに渡す資料の最大件数。
-TOP_K = 5
+# 「射程が無限のスキル」のように、複数の資料にまたがる質問に答えられるよう、多めにしている。
+TOP_K = 7
 
-# これより類似度が小さい資料は、関係が薄いとみなして渡さない。
+# ベクトル検索で、これより類似度が小さい資料は、関係が薄いとみなして候補にしない。
+# キーワード検索で見つかった資料には、このしきい値は使わない。
 # 目安の値なので、画面に出る類似度を見ながら調整する。
 MIN_SIMILARITY = 0.3
 
@@ -91,8 +93,8 @@ def ask(request: Question):
         # 1. 質問をベクトルにする。資料と同じモデルを使う。
         question_vector = embed_texts([question], EMBEDDING_MODEL)[0]
 
-        # 2. 質問のベクトルに近い資料を探す。
-        found = search_documents(question_vector, documents, TOP_K, MIN_SIMILARITY)
+        # 2. ベクトル検索とキーワード検索を合わせて、関係する資料を探す。
+        found = hybrid_search(question, question_vector, documents, TOP_K, MIN_SIMILARITY)
 
         # 3. 見つかった資料を渡して、LLMに回答させる。
         if not found:
